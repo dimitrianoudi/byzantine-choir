@@ -262,6 +262,7 @@ export default function DepartmentDetail({
         <DepartmentEmblem
           shortName={department.shortName}
           group={department.group}
+          image={department.image}
         />
         <div>
           <h1>{department.name}</h1>

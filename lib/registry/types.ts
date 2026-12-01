@@ -10,6 +10,7 @@ export type RegistryDepartmentDefinition = {
   weekdayLabel: "Δευτέρα" | "Τετάρτη";
   time: string;
   patron: string;
+  image: string;
   feast?: string;
   order: number;
   sheetAliases: string[];

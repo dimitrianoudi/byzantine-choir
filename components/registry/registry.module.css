@@ -78,6 +78,21 @@
     0 0.65rem 1.2rem rgba(74, 51, 23, 0.16);
 }
 
+.emblemWithImage {
+  overflow: hidden;
+  border-width: 0.18rem;
+  background: #fffaf0;
+}
+
+.emblemWithImage::before,
+.emblemWithImage::after {
+  display: none;
+}
+
+.emblemImage {
+  object-fit: cover;
+}
+
 .emblem::before,
 .emblem::after {
   content: "";

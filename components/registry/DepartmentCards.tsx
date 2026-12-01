@@ -36,6 +36,7 @@ export default function DepartmentCards({
             <DepartmentEmblem
               shortName={department.shortName}
               group={department.group}
+              image={department.image}
             />
             <h2 className={styles.departmentName}>{department.name}</h2>
             {mode === "departments" ? (

@@ -20,6 +20,7 @@ const departmentDefinition = {
   weekdayLabel: "Τετάρτη",
   time: "19:30–20:20",
   patron: "Άγιοι Πέντε Μάρτυρες",
+  image: "/registry/saints/agioi-pente-martyres.jpg",
   order: 4,
   sheetAliases: ["Β2 Ανδρών"],
 };

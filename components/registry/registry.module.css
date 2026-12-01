@@ -1,0 +1,558 @@
+.shell {
+  --registry-ink: #263c59;
+  --registry-muted: #756f68;
+  --registry-line: #e7dece;
+  --registry-paper: #fffefb;
+  margin-inline: auto;
+  width: 100%;
+  padding: clamp(0.25rem, 1vw, 0.75rem);
+  color: #302f2d;
+}
+
+.pageHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pageHeading h1 {
+  color: #6f2738;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+}
+
+.pageHeading span {
+  color: var(--registry-muted);
+  font-size: 0.92rem;
+}
+
+.departmentGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.departmentCard {
+  --accent: #24466f;
+  position: relative;
+  display: flex;
+  min-height: 20rem;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--registry-line);
+  border-top: 0.32rem solid var(--accent);
+  border-radius: 1.4rem;
+  background: var(--registry-paper);
+  padding: 1.15rem 0.9rem 1rem;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 0.75rem 1.5rem rgba(69, 54, 33, 0.1);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.departmentCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1rem 2rem rgba(69, 54, 33, 0.15);
+}
+
+.emblem {
+  --accent: #24466f;
+  --soft: #eaf1f9;
+  position: relative;
+  display: grid;
+  width: min(11rem, 76%);
+  aspect-ratio: 1;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 0.35rem solid #bd8f38;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 42%, #fff9df 0 20%, transparent 21%),
+    radial-gradient(circle, var(--soft) 0 54%, var(--accent) 55% 59%, #e4bd69 60% 66%, var(--accent) 67% 70%, #fff6d7 71%);
+  color: var(--accent);
+  box-shadow:
+    inset 0 0 0 0.22rem rgba(255, 255, 255, 0.9),
+    0 0.65rem 1.2rem rgba(74, 51, 23, 0.16);
+}
+
+.emblem::before,
+.emblem::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  opacity: 0.72;
+}
+
+.emblem::before {
+  width: 34%;
+  height: 0.13rem;
+}
+
+.emblem::after {
+  width: 0.13rem;
+  height: 34%;
+}
+
+.emblem span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 44%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 50%;
+  background: rgba(255, 253, 242, 0.88);
+  font-family: var(--font-heading, serif);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.departmentName {
+  margin-top: 0.85rem;
+  color: var(--accent);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+}
+
+.departmentPatron {
+  min-height: 2.8rem;
+  margin-top: 0.2rem;
+  color: var(--registry-muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.departmentMeta {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  font-size: 0.88rem;
+}
+
+.departmentMeta strong {
+  color: var(--accent);
+}
+
+.hero {
+  --accent: #24466f;
+  --soft: #eaf1f9;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--registry-line);
+  border-top: 0.32rem solid var(--accent);
+  border-radius: 1.7rem;
+  background: linear-gradient(110deg, var(--soft), #fffefa 70%);
+  padding: clamp(1rem, 3vw, 1.6rem);
+  box-shadow: 0 0.7rem 1.6rem rgba(69, 54, 33, 0.11);
+}
+
+.hero .emblem {
+  width: clamp(6.5rem, 15vw, 10.5rem);
+}
+
+.hero h1 {
+  color: var(--accent);
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.heroPatron {
+  color: var(--registry-muted);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pill,
+.monthButton,
+.lessonButton {
+  border: 1px solid var(--registry-line);
+  border-radius: 999px;
+  background: #fffaf1;
+  padding: 0.42rem 0.8rem;
+  color: #4b4944;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  border: 1px solid var(--registry-line);
+  border-radius: 1.2rem;
+  background: #fffaf3;
+  padding: 0.3rem;
+}
+
+.tab {
+  min-height: 3.1rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: transparent;
+  color: var(--registry-muted);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.tabActive {
+  background: #24466f;
+  color: #fff;
+}
+
+.studentList {
+  margin-top: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--registry-line);
+  border-radius: 1.25rem;
+  background: var(--registry-paper);
+  box-shadow: 0 0.55rem 1.25rem rgba(69, 54, 33, 0.08);
+}
+
+.studentRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border-bottom: 1px solid var(--registry-line);
+}
+
+.studentRow:last-child {
+  border-bottom: 0;
+}
+
+.initials {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--registry-line);
+  border-radius: 50%;
+  background: #e9f0f8;
+  color: var(--registry-ink);
+  font-family: var(--font-heading, serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.studentName {
+  font-weight: 750;
+}
+
+.studentSubline {
+  overflow: hidden;
+  color: var(--registry-muted);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contactActions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.contactButton {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border: 1px solid var(--registry-line);
+  border-radius: 50%;
+  background: #fffaf2;
+  color: var(--registry-ink);
+}
+
+.contactButton[aria-disabled="true"] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.attendance {
+  margin-top: 0.85rem;
+}
+
+.monthBar,
+.lessonBar {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.65rem;
+  scrollbar-width: thin;
+}
+
+.monthButton,
+.lessonButton {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.monthActive,
+.lessonActive {
+  border-color: #24466f;
+  background: #24466f;
+  color: #fff;
+}
+
+.attendanceToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.attendanceActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.saveStatus {
+  color: var(--registry-muted);
+  font-size: 0.84rem;
+}
+
+.attendanceTableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--registry-line);
+  border-radius: 1.15rem;
+  background: var(--registry-paper);
+}
+
+.attendanceTable {
+  width: 100%;
+  min-width: 47rem;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.attendanceTable th,
+.attendanceTable td {
+  padding: 0.48rem;
+  border-right: 1px solid var(--registry-line);
+  border-bottom: 1px solid var(--registry-line);
+  text-align: center;
+}
+
+.attendanceTable th:first-child,
+.attendanceTable td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 13rem;
+  background: var(--registry-paper);
+  text-align: left;
+}
+
+.attendanceTable th {
+  background: #faf6ee;
+  font-weight: 750;
+}
+
+.attendanceTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.statusButton {
+  display: inline-grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid #cfc6b7;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #8a8175;
+  font-weight: 800;
+}
+
+.present {
+  border-color: #368765;
+  background: #dff2e7;
+  color: #287052;
+}
+
+.absent {
+  border-color: #c95049;
+  background: #fde5e2;
+  color: #b53b35;
+}
+
+.excused {
+  border-color: #c18a2c;
+  background: #fff0c9;
+  color: #986719;
+}
+
+.changed {
+  box-shadow: 0 0 0 3px rgba(36, 70, 111, 0.15);
+}
+
+.holiday {
+  background: #f2eee7;
+  color: #8c8378;
+}
+
+.mobileAttendance {
+  display: none;
+}
+
+.mobileAttendanceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--registry-line);
+}
+
+.mobileAttendanceRow:last-child {
+  border-bottom: 0;
+}
+
+.statusChoices {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.emptyState,
+.errorState {
+  border: 1px solid var(--registry-line);
+  border-radius: 1.2rem;
+  background: var(--registry-paper);
+  padding: 2rem;
+  text-align: center;
+}
+
+.errorState h1,
+.errorState h2 {
+  color: #8b2f42;
+}
+
+.backLink {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+  color: #24466f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .departmentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding-inline: 0;
+  }
+
+  .pageHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .departmentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .departmentCard {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 0.85rem;
+    align-items: center;
+    padding: 0.8rem;
+    text-align: left;
+  }
+
+  .departmentCard .emblem {
+    grid-row: span 3;
+    width: 5.5rem;
+  }
+
+  .departmentName,
+  .departmentPatron,
+  .departmentMeta {
+    margin: 0;
+    min-height: 0;
+  }
+
+  .departmentMeta {
+    padding-top: 0.35rem;
+  }
+
+  .hero {
+    grid-template-columns: 4.8rem 1fr;
+    border-radius: 1.25rem;
+  }
+
+  .hero .emblem {
+    width: 4.8rem;
+  }
+
+  .heroPatron {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .studentRow {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+  }
+
+  .initials {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .contactActions {
+    grid-column: 2;
+  }
+
+  .attendanceToolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .attendanceActions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .attendanceActions > * {
+    flex: 1;
+  }
+
+  .attendanceTableWrap {
+    display: none;
+  }
+
+  .mobileAttendance {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--registry-line);
+    border-radius: 1.15rem;
+    background: var(--registry-paper);
+  }
+
+  .statusButton {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

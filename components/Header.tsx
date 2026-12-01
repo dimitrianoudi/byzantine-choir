@@ -206,6 +206,22 @@ export default function Header({
                       {user.email || '—'}
                     </div>
                     <div className="border-t border-subtle" />
+                    <Link
+                      href="/departments"
+                      role="menuitem"
+                      className="menu-item"
+                      onClick={() => setOpen(false)}
+                    >
+                      Τμήματα
+                    </Link>
+                    <Link
+                      href="/attendance"
+                      role="menuitem"
+                      className="menu-item"
+                      onClick={() => setOpen(false)}
+                    >
+                      Παρουσίες
+                    </Link>
                     {user?.role === 'admin' && (
                       <>
                         <Link
@@ -215,6 +231,14 @@ export default function Header({
                           onClick={() => setOpen(false)}
                         >
                           Διαχείριση Μελών
+                        </Link>
+                        <Link
+                          href="/admin/registry-access"
+                          role="menuitem"
+                          className="menu-item"
+                          onClick={() => setOpen(false)}
+                        >
+                          Πρόσβαση Μητρώου
                         </Link>
                         <Link
                           href="/admin/ekdoseis"

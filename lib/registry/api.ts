@@ -39,6 +39,9 @@ export function registryApiError(error: unknown) {
   if (name === "RegistryRevisionConflictError") {
     return NextResponse.json({ error: message }, { status: 409 });
   }
+  if (name === "RegistryValidationError") {
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
   if (
     name === "RegistryConfigurationError" ||
     name === "RegistrySheetFormatError"

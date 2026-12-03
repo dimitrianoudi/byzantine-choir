@@ -5,16 +5,19 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Mail, MessageSquare, Phone } from "lucide-react";
 import DepartmentEmblem from "@/components/registry/DepartmentEmblem";
+import LessonLogPanel from "@/components/registry/LessonLogPanel";
 import styles from "@/components/registry/registry.module.css";
 import { GROUP_COLORS } from "@/lib/registry/config";
+import { dateLabel, monthLabel } from "@/lib/registry/format";
 import type {
   AttendanceStatus,
+  LessonLogEntry,
   RegistryDepartment,
   RegistryLesson,
   RegistryStudent,
 } from "@/lib/registry/types";
 
-type Tab = "students" | "attendance";
+type Tab = "students" | "attendance" | "lessons";
 type Notice = { kind: "success" | "error"; text: string } | null;
 
 const statusOrder: AttendanceStatus[] = [
@@ -23,22 +26,6 @@ const statusOrder: AttendanceStatus[] = [
   "absent",
   "excused",
 ];
-
-function monthLabel(monthKey: string) {
-  const [year, month] = monthKey.split("-").map(Number);
-  const label = new Intl.DateTimeFormat("el-GR", {
-    month: "short",
-    year: "numeric",
-  }).format(new Date(year, month - 1, 1));
-  return label.charAt(0).toUpperCase() + label.slice(1);
-}
-
-function dateLabel(date: string) {
-  return new Intl.DateTimeFormat("el-GR", {
-    day: "2-digit",
-    month: "2-digit",
-  }).format(new Date(`${date}T12:00:00`));
-}
 
 function initials(name: string) {
   return name
@@ -74,9 +61,11 @@ function contactHref(kind: "phone" | "sms" | "email", value: string) {
 export default function DepartmentDetail({
   initialDepartment,
   initialTab,
+  initialLessonLog,
 }: {
   initialDepartment: RegistryDepartment;
   initialTab: Tab;
+  initialLessonLog: LessonLogEntry[];
 }) {
   const [department, setDepartment] = useState(initialDepartment);
   const [tab, setTab] = useState<Tab>(initialTab);
@@ -304,6 +293,17 @@ export default function DepartmentDetail({
         >
           Παρουσίες
         </button>
+        <button
+          className={`${styles.tab} ${
+            tab === "lessons" ? styles.tabActive : ""
+          }`}
+          type="button"
+          role="tab"
+          aria-selected={tab === "lessons"}
+          onClick={() => setTab("lessons")}
+        >
+          Ημερολόγιο
+        </button>
       </div>
 
       {tab === "students" ? (
@@ -347,7 +347,7 @@ export default function DepartmentDetail({
             </article>
           ))}
         </section>
-      ) : (
+      ) : tab === "attendance" ? (
         <section className={styles.attendance}>
           <div className={styles.monthBar} aria-label="Επιλογή μήνα">
             {monthKeys.map((monthKey) => (
@@ -535,6 +535,13 @@ export default function DepartmentDetail({
               })}
           </div>
         </section>
+      ) : null}
+      {tab === "lessons" && (
+        <LessonLogPanel
+          departmentId={department.id}
+          lessons={department.lessons}
+          initialEntries={initialLessonLog}
+        />
       )}
     </div>
   );

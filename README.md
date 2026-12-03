@@ -46,6 +46,16 @@ For the private registry:
 3. Keep `REGISTRY_DEMO_MODE` disabled in production. It is only for local
    previews with fictional data.
 
+Lesson log («Ημερολόγιο» tab of each department):
+
+- Leaders and admins record what was taught per lesson («Τι κάναμε») and
+  private notes («Ιδιωτικές σημειώσεις»). Notes are never shown to members.
+- Entries are stored in a tab named `Ημερολόγιο Μαθημάτων` in the same
+  spreadsheet. The tab and its header row are created on the first save, so
+  do not rename the tab. Columns: department id, date (YYYY-MM-DD), summary,
+  notes, updated at (ISO), updated by.
+- Members see the summaries on `/lessons`, which requires login.
+
 ## Setup
 ```
 pnpm i    # or npm i / yarn

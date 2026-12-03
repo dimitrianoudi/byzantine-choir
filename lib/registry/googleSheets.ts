@@ -25,6 +25,13 @@ export class RegistryConfigurationError extends Error {
   }
 }
 
+export class RegistryValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RegistryValidationError";
+  }
+}
+
 export class RegistryRevisionConflictError extends Error {
   constructor() {
     super(
@@ -44,13 +51,13 @@ function requiredEnv(name: string) {
   return value;
 }
 
-function isDemoMode() {
+export function isDemoMode() {
   return process.env.REGISTRY_DEMO_MODE === "1";
 }
 
 let sheetsSingleton: ReturnType<typeof google.sheets> | null = null;
 
-function getSheetsClient() {
+export function getSheetsClient() {
   if (sheetsSingleton) return sheetsSingleton;
   const rawKey = requiredEnv("GCAL_PRIVATE_KEY");
   const privateKey = rawKey.includes("\\n")
@@ -65,17 +72,17 @@ function getSheetsClient() {
   return sheetsSingleton;
 }
 
-function spreadsheetId() {
+export function spreadsheetId() {
   return (
     process.env.GSHEETS_REGISTRY_ID || DEFAULT_REGISTRY_SPREADSHEET_ID
   );
 }
 
-function quoteSheetTitle(title: string) {
+export function quoteSheetTitle(title: string) {
   return `'${title.replace(/'/g, "''")}'`;
 }
 
-function readableGoogleError(error: unknown) {
+export function readableGoogleError(error: unknown) {
   const candidate = error as {
     code?: number;
     response?: { data?: { error?: { message?: string; status?: string } } };

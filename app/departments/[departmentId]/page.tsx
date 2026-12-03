@@ -4,6 +4,7 @@ import DepartmentDetail from "@/components/registry/DepartmentDetail";
 import RegistryError from "@/components/registry/RegistryError";
 import { canViewDepartment, getRegistryActor } from "@/lib/registry/access";
 import { getRegistryDepartment } from "@/lib/registry/googleSheets";
+import { getDepartmentLessonLog } from "@/lib/registry/lessonLog";
 import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -29,14 +30,20 @@ export default async function DepartmentPage({
   if (!canViewDepartment(actor, departmentId)) redirect("/departments");
 
   try {
-    const [department, query] = await Promise.all([
+    const [department, lessonLog, query] = await Promise.all([
       getRegistryDepartment(departmentId),
+      getDepartmentLessonLog(departmentId),
       searchParams,
     ]);
+    const initialTab =
+      query.tab === "attendance" || query.tab === "lessons"
+        ? query.tab
+        : "students";
     return (
       <DepartmentDetail
         initialDepartment={department}
-        initialTab={query.tab === "attendance" ? "attendance" : "students"}
+        initialTab={initialTab}
+        initialLessonLog={lessonLog}
       />
     );
   } catch (error) {

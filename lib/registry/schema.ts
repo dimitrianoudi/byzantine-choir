@@ -68,3 +68,10 @@ export const attendanceChangeSchema = z.object({
   lessonId: z.string().min(1).max(100),
   status: attendanceStatusSchema,
 });
+
+export const lessonLogUpdateSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  summary: z.string().max(2_000),
+  notes: z.string().max(5_000),
+  expectedUpdatedAt: z.string().datetime().nullable(),
+});

@@ -8,8 +8,19 @@ import {
 } from "../lib/registry/parser.ts";
 import {
   canEditAttendance,
+  canEditLessonLog,
   canViewDepartment,
+  canViewPrivateLessonNotes,
 } from "../lib/registry/policy.ts";
+import {
+  changedLessonLogFields,
+  findLessonLogRowNumber,
+  lessonLogEntryToRow,
+  lessonLogRowToEntry,
+  normalizeLessonLogText,
+  parseLessonLogValues,
+  toPublicLessonLogEntries,
+} from "../lib/registry/lessonLogRows.ts";
 
 const departmentDefinition = {
   id: "b2-andron",
@@ -176,4 +187,122 @@ test("registry access policy scopes department leaders", () => {
   assert.equal(canViewDepartment(leader, "b2-andron"), true);
   assert.equal(canEditAttendance(leader, "a-andron"), false);
   assert.equal(canViewDepartment(treasurer, "b2-andron"), false);
+});
+
+test("lesson log policy matches leader and admin scope", () => {
+  const owner = { email: "owner@example.invalid", role: "owner", departmentIds: [] };
+  const leader = {
+    email: "leader@example.invalid",
+    role: "department_leader",
+    departmentIds: ["b2-andron"],
+  };
+  const treasurer = {
+    email: "treasurer@example.invalid",
+    role: "treasurer",
+    departmentIds: [],
+  };
+
+  assert.equal(canEditLessonLog(owner, "p1-paidiko"), true);
+  assert.equal(canViewPrivateLessonNotes(owner, "p1-paidiko"), true);
+  assert.equal(canEditLessonLog(leader, "b2-andron"), true);
+  assert.equal(canViewPrivateLessonNotes(leader, "b2-andron"), true);
+  assert.equal(canEditLessonLog(leader, "a-andron"), false);
+  assert.equal(canEditLessonLog(treasurer, "b2-andron"), false);
+});
+
+const lessonLogSheet = [
+  ["Τμήμα", "Ημερομηνία", "Τι κάναμε", "Σημειώσεις", "Ενημερώθηκε", "Από"],
+  [
+    "b2-andron",
+    "2026-11-04",
+    "  Ψαλμός 1\r\nΕισαγωγή στον ήχο  ",
+    "Ο Χ. θέλει επανάληψη",
+    "2026-11-04T18:00:00.000Z",
+    "teacher@example.invalid",
+  ],
+  ["a-andron", "2026-11-09", "Άλλο τμήμα", "", "", ""],
+  ["", "", "", "", "", ""],
+  ["b2-andron", "not-a-date", "Σπασμένη γραμμή", "", "", ""],
+];
+
+test("lesson log rows parse, skip headers and normalize text", () => {
+  const entries = parseLessonLogValues(lessonLogSheet);
+  assert.equal(entries.length, 2);
+  assert.equal(entries[0].summary, "Ψαλμός 1\nΕισαγωγή στον ήχο");
+  assert.equal(entries[0].notes, "Ο Χ. θέλει επανάληψη");
+  assert.equal(entries[0].updatedBy, "teacher@example.invalid");
+  assert.equal(normalizeLessonLogText("  a\r\nb\r  "), "a\nb");
+});
+
+test("lesson log finds the 1-based sheet row for a lesson", () => {
+  assert.equal(findLessonLogRowNumber(lessonLogSheet, "b2-andron", "2026-11-04"), 2);
+  assert.equal(findLessonLogRowNumber(lessonLogSheet, "b2-andron", "2026-11-11"), null);
+  assert.equal(findLessonLogRowNumber([], "b2-andron", "2026-11-04"), null);
+});
+
+test("lesson log rows round-trip through the sheet format", () => {
+  const entry = {
+    departmentId: "p1-paidiko",
+    date: "2026-10-12",
+    summary: "=SUM(A1:A2) δεν είναι τύπος",
+    notes: "σημείωση",
+    updatedAt: "2026-10-12T10:00:00.000Z",
+    updatedBy: "leader@example.invalid",
+  };
+  const row = lessonLogEntryToRow(entry);
+  assert.equal(row.length, 6);
+  assert.deepEqual(lessonLogRowToEntry(row), entry);
+});
+
+test("public lesson log hides notes and author and skips empty lessons", () => {
+  const entries = parseLessonLogValues(lessonLogSheet).concat([
+    {
+      departmentId: "p2-paidiko",
+      date: "2026-12-02",
+      summary: "",
+      notes: "μόνο σημειώσεις",
+      updatedAt: "2026-12-02T10:00:00.000Z",
+      updatedBy: "teacher@example.invalid",
+    },
+    {
+      departmentId: "ghost-department",
+      date: "2026-12-03",
+      summary: "άγνωστο",
+      notes: "",
+      updatedAt: "",
+      updatedBy: "",
+    },
+  ]);
+  const publicEntries = toPublicLessonLogEntries(entries, (id) =>
+    id !== "ghost-department",
+  );
+
+  assert.deepEqual(
+    publicEntries.map((entry) => entry.date),
+    ["2026-11-09", "2026-11-04"],
+  );
+  for (const entry of publicEntries) {
+    assert.deepEqual(Object.keys(entry).sort(), ["date", "departmentId", "summary"]);
+  }
+});
+
+test("changed lesson log fields report only text that differs", () => {
+  assert.deepEqual(
+    changedLessonLogFields(null, { summary: "Ψαλμοί", notes: "" }),
+    ["summary"],
+  );
+  assert.deepEqual(
+    changedLessonLogFields(
+      { summary: "Ψαλμοί", notes: "a" },
+      { summary: "Ψαλμοί", notes: "b" },
+    ),
+    ["notes"],
+  );
+  assert.deepEqual(
+    changedLessonLogFields(
+      { summary: "Ψαλμοί", notes: "a" },
+      { summary: "Ψαλμοί", notes: "a" },
+    ),
+    [],
+  );
 });

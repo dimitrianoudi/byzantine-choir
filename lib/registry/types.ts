@@ -88,3 +88,18 @@ export type AttendanceChange = {
   lessonId: string;
   status: AttendanceStatus;
 };
+
+export type LessonLogEntry = {
+  departmentId: string;
+  date: string;
+  summary: string;
+  notes: string;
+  updatedAt: string;
+  updatedBy: string;
+};
+
+export type PublicLessonLogEntry = {
+  departmentId: string;
+  date: string;
+  summary: string;
+};

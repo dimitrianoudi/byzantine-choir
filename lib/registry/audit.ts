@@ -5,12 +5,8 @@ import type {
   RegistryActor,
 } from "@/lib/registry/types";
 
-export async function recordAttendanceAudit(input: {
-  actor: RegistryActor;
-  departmentId: string;
-  changes: AttendanceChange[];
-}) {
-  if (!BUCKET || input.changes.length === 0) return;
+async function writeRegistryAudit(body: Record<string, unknown>) {
+  if (!BUCKET) return;
   const at = new Date().toISOString();
   const month = at.slice(0, 7);
   const key = `_registry/audit/${month}/${at.replace(/[:.]/g, "-")}-${crypto.randomUUID()}.json`;
@@ -19,13 +15,39 @@ export async function recordAttendanceAudit(input: {
       Bucket: BUCKET,
       Key: key,
       ContentType: "application/json; charset=utf-8",
-      Body: JSON.stringify({
-        at,
-        actor: input.actor.email,
-        actorRole: input.actor.role,
-        departmentId: input.departmentId,
-        changes: input.changes,
-      }),
+      Body: JSON.stringify({ at, ...body }),
     }),
   );
+}
+
+export async function recordAttendanceAudit(input: {
+  actor: RegistryActor;
+  departmentId: string;
+  changes: AttendanceChange[];
+}) {
+  if (input.changes.length === 0) return;
+  await writeRegistryAudit({
+    actor: input.actor.email,
+    actorRole: input.actor.role,
+    departmentId: input.departmentId,
+    changes: input.changes,
+  });
+}
+
+// Stores which fields changed, never the note text itself.
+export async function recordLessonLogAudit(input: {
+  actor: RegistryActor;
+  departmentId: string;
+  lessonDate: string;
+  changedFields: string[];
+}) {
+  if (input.changedFields.length === 0) return;
+  await writeRegistryAudit({
+    kind: "lesson_log",
+    actor: input.actor.email,
+    actorRole: input.actor.role,
+    departmentId: input.departmentId,
+    lessonDate: input.lessonDate,
+    changedFields: input.changedFields,
+  });
 }

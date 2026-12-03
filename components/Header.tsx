@@ -222,6 +222,14 @@ export default function Header({
                     >
                       Παρουσίες
                     </Link>
+                    <Link
+                      href="/lessons"
+                      role="menuitem"
+                      className="menu-item"
+                      onClick={() => setOpen(false)}
+                    >
+                      Ημερολόγιο μαθημάτων
+                    </Link>
                     {user?.role === 'admin' && (
                       <>
                         <Link

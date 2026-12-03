@@ -3,7 +3,9 @@ import { getRegistryAccessManifest } from "@/lib/registry/accessRepository";
 import type { RegistryActor } from "@/lib/registry/types";
 export {
   canEditAttendance,
+  canEditLessonLog,
   canViewDepartment,
+  canViewPrivateLessonNotes,
 } from "@/lib/registry/policy";
 
 export async function getRegistryActor(

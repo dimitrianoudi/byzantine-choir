@@ -201,7 +201,7 @@
 
 .tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.3rem;
   margin-top: 1rem;
   border: 1px solid var(--registry-line);
@@ -442,6 +442,178 @@
   gap: 0.3rem;
 }
 
+.logList {
+  overflow: hidden;
+  border: 1px solid var(--registry-line);
+  border-radius: 1.25rem;
+  background: var(--registry-paper);
+  box-shadow: 0 0.55rem 1.25rem rgba(69, 54, 33, 0.08);
+}
+
+.logItem {
+  border-bottom: 1px solid var(--registry-line);
+}
+
+.logItem:last-child {
+  border-bottom: 0;
+}
+
+.logRow {
+  display: grid;
+  grid-template-columns: minmax(12.5rem, 14.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.8rem 0.95rem;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.logRow:disabled {
+  cursor: default;
+}
+
+.logRowOpen {
+  background: #fffaf1;
+}
+
+.logRowHoliday {
+  background: #f2eee7;
+  color: #8c8378;
+}
+
+.logDate {
+  color: var(--registry-ink);
+  font-size: 0.92rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.logPreview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #4b4944;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.logPreviewEmpty {
+  color: var(--registry-muted);
+  font-style: italic;
+}
+
+.logBadge {
+  border: 1px solid #c18a2c;
+  border-radius: 999px;
+  background: #fff0c9;
+  padding: 0.15rem 0.5rem;
+  color: #986719;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.logEditor {
+  display: grid;
+  gap: 0.75rem;
+  border-top: 1px solid var(--registry-line);
+  background: #fffdf8;
+  padding: 0.9rem 0.95rem 1.1rem;
+}
+
+.logField {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--registry-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.logField small {
+  color: var(--registry-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.logField textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #cfc6b7;
+  border-radius: 0.8rem;
+  background: #fff;
+  padding: 0.6rem 0.75rem;
+  color: #302f2d;
+  font: inherit;
+  font-weight: 400;
+}
+
+.logField textarea:focus {
+  outline: 2px solid rgba(36, 70, 111, 0.35);
+  outline-offset: 1px;
+}
+
+.logActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.logMeta {
+  margin-right: auto;
+  color: var(--registry-muted);
+  font-size: 0.8rem;
+}
+
+.logEntries {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.logEntryCard {
+  border: 1px solid var(--registry-line);
+  border-top: 0.25rem solid var(--accent, #24466f);
+  border-radius: 1.1rem;
+  background: var(--registry-paper);
+  padding: 0.95rem 1.05rem;
+  box-shadow: 0 0.5rem 1rem rgba(69, 54, 33, 0.07);
+}
+
+.logEntryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.logEntryDept {
+  color: var(--accent, #24466f);
+  font-weight: 800;
+}
+
+.logEntryDate {
+  color: var(--registry-muted);
+  font-size: 0.88rem;
+}
+
+.logEntrySummary {
+  margin-top: 0.5rem;
+  color: #302f2d;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.filterLink {
+  text-decoration: none;
+}
+
 .emptyState,
 .errorState {
   border: 1px solid var(--registry-line);
@@ -569,5 +741,13 @@
   .statusButton {
     width: 2.25rem;
     height: 2.25rem;
+  }
+
+  .logRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .logPreview {
+    grid-column: 1 / -1;
   }
 }
